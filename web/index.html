@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus 1 Tutor - Derivative and Integral Calculator</title>
+    <meta name="description"
+        content="Modern calculus tutor with derivative and integral calculator, step-by-step solutions">
+    <link rel="stylesheet" href="style.css">
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculus 1 Tutor</h1>
+            <p class="subtitle">Derivatives, Integrals and Problem Solving - With Step-by-Step Solutions</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="derivatives">📐 Derivatives</button>
+            <button class="tab-btn" data-tab="integrals">∫ Integrals</button>
+            <button class="tab-btn" data-tab="solver">🔍 Problem Solver</button>
+        </div>
+
+        <!-- Derivatives Tab -->
+        <div id="derivatives" class="tab-content active">
+            <div class="card">
+                <h2>Derivative Calculator</h2>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">
+                    Enter your mathematical expression and see the step-by-step derivative solution.
+                </p>
+
+                <div class="input-group">
+                    <label for="derivative-input">Function (e.g: x^2 + 3*x + 5)</label>
+                    <input type="text" id="derivative-input" placeholder="x^2 + 3*x + 5">
+                </div>
+
+                <div class="input-group">
+                    <label for="derivative-var">Variable</label>
+                    <input type="text" id="derivative-var" value="x" style="max-width: 100px;">
+                </div>
+
+                <button class="btn" onclick="calculateDerivative()">Calculate Derivative</button>
+
+                <div id="derivative-result"></div>
+            </div>
+
+            <div class="card">
+                <h3>Supported Functions</h3>
+                <div class="grid">
+                    <div>
+                        <strong style="color: var(--primary-light);">Basic Operations:</strong>
+                        <ul style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            <li>Power: x^n</li>
+                            <li>Addition: +</li>
+                            <li>Subtraction: -</li>
+                            <li>Multiplication: *</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">Trigonometric:</strong>
+                        <ul style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            <li>sin(x), cos(x), tan(x)</li>
+                            <li>cot(x), sec(x), csc(x)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">Other:</strong>
+                        <ul style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            <li>e^x, ln(x), log(x)</li>
+                            <li>sqrt(x)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integrals Tab -->
+        <div id="integrals" class="tab-content">
+            <div class="card">
+                <h2>Integral Calculator</h2>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">
+                    Enter your mathematical expression and see the step-by-step integral solution.
+                </p>
+
+                <div class="input-group">
+                    <label for="integral-input">Function (e.g: x^2 + 3*x + 5)</label>
+                    <input type="text" id="integral-input" placeholder="x^2 + 3*x + 5">
+                </div>
+
+                <div class="input-group">
+                    <label for="integral-var">Variable</label>
+                    <input type="text" id="integral-var" value="x" style="max-width: 100px;">
+                </div>
+
+                <div class="input-group">
+                    <label for="integral-type">Integral Type</label>
+                    <select id="integral-type">
+                        <option value="indefinite">Indefinite Integral</option>
+                        <option value="definite">Definite Integral</option>
+                    </select>
+                </div>
+
+                <div id="bounds-inputs" style="display: none;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <div class="input-group">
+                            <label for="lower-bound">Lower Bound</label>
+                            <input type="text" id="lower-bound" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="upper-bound">Upper Bound</label>
+                            <input type="text" id="upper-bound" placeholder="1">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calculateIntegral()">Calculate Integral</button>
+
+                <div id="integral-result"></div>
+            </div>
+
+            <div class="card">
+                <h3>Integration Rules</h3>
+                <div class="grid">
+                    <div>
+                        <strong style="color: var(--primary-light);">Power Rule:</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            ∫x<sup>n</sup> dx = x<sup>n+1</sup>/(n+1) + C
+                        </p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">Trigonometric:</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            ∫sin(x) dx = -cos(x) + C<br>
+                            ∫cos(x) dx = sin(x) + C
+                        </p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">Exponential:</strong>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                            ∫e<sup>x</sup> dx = e<sup>x</sup> + C
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Solver Tab -->
+        <div id="solver" class="tab-content">
+            <div class="card">
+                <h2>Problem Solver</h2>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">
+                    Enter your mathematical problems in LaTeX format and solve them automatically.
+                </p>
+
+                <div class="input-group">
+                    <label for="latex-input">LaTeX Expression</label>
+                    <textarea id="latex-input" placeholder="e.g: \int_1^\infty \frac{x}{e^x + 1} dx"
+                        style="min-height: 120px;"></textarea>
+                    <small style="color: var(--text-muted); display: block; margin-top: var(--spacing-xs);">
+                        Write your expression in LaTeX mathematical notation
+                    </small>
+                </div>
+
+                <button class="btn" onclick="solveProblem()">Solve Problem</button>
+
+                <div id="solver-result"></div>
+            </div>
+
+            <div class="card">
+                <h3>LaTeX Examples and Commands</h3>
+                <div style="display: grid; gap: var(--spacing-sm);">
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Derivative:</strong>
+                        <code
+                            style="color: var(--text-secondary); margin-left: var(--spacing-sm);">\frac{d}{dx}(x^2 + 3x)</code>
+                    </div>
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Indefinite Integral:</strong>
+                        <code style="color: var(--text-secondary); margin-left: var(--spacing-sm);">\int x^2 dx</code>
+                    </div>
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Definite Integral:</strong>
+                        <code
+                            style="color: var(--text-secondary); margin-left: var(--spacing-sm);">\int_0^1 x^2 dx</code>
+                    </div>
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Trigonometric:</strong>
+                        <code
+                            style="color: var(--text-secondary); margin-left: var(--spacing-sm);">\int \sin(x) \cos(x) dx</code>
+                    </div>
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Square Root:</strong>
+                        <code
+                            style="color: var(--text-secondary); margin-left: var(--spacing-sm);">\sqrt{3\sin(x) - \sin(3x)}</code>
+                    </div>
+                    <div
+                        style="padding: var(--spacing-sm); background: rgba(15, 23, 42, 0.3); border-radius: var(--radius-sm);">
+                        <strong style="color: var(--primary-light);">Exponential:</strong>
+                        <code
+                            style="color: var(--text-secondary); margin-left: var(--spacing-sm);">e^x, \log(x), \ln(x)</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
